@@ -3,7 +3,7 @@
 @{ ViewData["Title"] = "Compartidos conmigo"; }
 <div class="breadcrumb">Espacio profesional <span>/</span> Compartidos conmigo</div>
 <div class="page-heading"><div><span class="eyebrow">ATENCIÓN CONECTADA</span><h1>Compartidos conmigo</h1><p>La información que tus pacientes decidieron compartir contigo.</p></div><a class="button secondary" asp-page="/Doctor/Compartidos"><svg><use href="/images/icons.svg#refresh" /></svg>Actualizar lista</a></div>
-<section class="professional-banner"><span class="avatar profile doctor-avatar">CF</span><div><span class="eyebrow">ESPACIO PROFESIONAL</span><h2>@User.Identity!.Name</h2><span class="subtle">Medicina interna · Cuenta de demostración</span></div><span class="professional-badge"><svg><use href="/images/icons.svg#shield" /></svg>Acceso autorizado por el paciente</span></section>
+<section class="professional-banner"><span class="avatar profile doctor-avatar">@User.FindFirst("Initials")?.Value</span><div><span class="eyebrow">ESPACIO PROFESIONAL</span><h2>@User.Identity!.Name</h2><span class="subtle">@User.FindFirst("Specialty")?.Value · Cuenta de demostración</span></div><span class="professional-badge"><svg><use href="/images/icons.svg#shield" /></svg>Acceso autorizado por el paciente</span></section>
 <div class="section-toolbar"><div class="section-title"><h2>Registros autorizados</h2><span class="count">@Model.Permissions.Count</span></div><span class="sort-label">Ordenados por fecha del examen</span></div>
 <div class="doctor-records">
 @foreach (var permission in Model.Permissions)

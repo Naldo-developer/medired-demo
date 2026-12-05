@@ -38,7 +38,7 @@ public class LoginModel(AppDbContext db, PasswordHasher<AppUser> hasher) : PageM
     {
         var identity = new ClaimsIdentity(new[] {
             new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()), new Claim(ClaimTypes.Name, user.Name),
-            new Claim(ClaimTypes.Role, user.Role), new Claim("Initials", user.Initials)
+            new Claim(ClaimTypes.Role, user.Role), new Claim("Initials", user.Initials), new Claim("Specialty", user.Specialty)
         }, CookieAuthenticationDefaults.AuthenticationScheme);
         await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(identity), new AuthenticationProperties { IsPersistent = true });
         return RedirectToPage(user.Role == "Doctor" ? "/Doctor/Compartidos" : "/Paciente/Historial");

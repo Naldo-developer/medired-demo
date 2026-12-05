@@ -264,6 +264,28 @@ select { appearance: none; padding-right: 31px; text-overflow: ellipsis; }
 .login-tip svg { width: 19px; height: 19px; }
 .login-tip p { font-size: .76rem; line-height: 1.7; }
 .fiction-note { color: #8a999e; font-size: .67rem; line-height: 1.7; margin-top: 20px; }
+/* Task-critical information stays readable in a laptop recording. */
+.account strong, .role-label, .subtle, .status, .record-date span,
+.record-info p, .facility, .text-link, .sort-label, .timezone-label,
+.button, label, input, select, .sharing-description, .sharing-scope,
+.private-explainer p, .private-explainer strong, .permission-person strong,
+.permission-person small, .permission-list>h3, .revoke-button,
+.activity-link strong, .activity-link span, .document-summary,
+.document-meta dt, .document-meta dd, .document-date strong,
+.results-table, .results-table thead th, .results-table td:last-child,
+.clinical-notes h3, .clinical-notes p, .card-meta dt, .card-meta dd,
+.doctor-record-bottom>span, .professional-badge, .professional-notice strong,
+.professional-notice p, .activity-row time, .activity-description a,
+.activity-description>span, .doctor-access>p, .access-audit strong,
+.access-audit span { font-size: .875rem; }
+.record-title h3 { font-size: 1rem; }
+.record-date span { font-size: .75rem; line-height: 1.5; max-width: 60px; white-space: normal; }
+.record-row { min-height: 132px; }
+.status { padding: 4px 9px; }
+.status svg { width: 14px; height: 14px; }
+.results-table tbody th, .results-table tbody td { font-size: .875rem; }
+.results-table thead th { font-size: .75rem; }
+.document-date .eyebrow { font-size: .65rem; }
 @media (min-width: 1600px) { .content { padding-top: 36px; } .record-row { min-height: 136px; } .page-heading { margin-bottom: 33px; } }
 @media (max-width: 1250px) {
   .sidebar { width: 218px; padding: 28px 17px 20px; }

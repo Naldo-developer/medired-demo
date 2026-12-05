@@ -43,7 +43,7 @@
     <div class="workspace-body">
         <header class="topbar">
             <span class="topbar-title">@(doctor ? "Portal profesional" : "Portal del paciente")</span>
-            <div class="topbar-right"><span class="demo-pill"><span></span>Demo · Datos ficticios</span><div class="account"><span class="avatar @(doctor ? "doctor-avatar" : "")">@initials</span><div><strong>@User.Identity!.Name</strong><span class="role-label">@(doctor ? "Doctora · Medicina interna" : "Paciente")</span></div></div></div>
+            <div class="topbar-right"><span class="demo-pill"><span></span>Demo · Datos ficticios</span><div class="account"><span class="avatar @(doctor ? "doctor-avatar" : "")">@initials</span><div><strong>@User.Identity!.Name</strong><span class="role-label">@(doctor ? $"Doctor · {User.FindFirst("Specialty")?.Value}" : "Paciente")</span></div></div></div>
         </header>
         <main id="contenido" class="content">@RenderBody()</main>
         <footer class="page-footer"><span>MediRed · Cuidar empieza por conectar.</span><span>Demo académica · Sin datos reales</span></footer>
