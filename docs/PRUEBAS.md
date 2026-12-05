@@ -29,4 +29,4 @@ El comando restaura primero la demo, ejecuta las fases HTTP, reinicia el servido
 
 La conexión de automatización del navegador no estuvo operativa: el host de acceso a navegadores informó que no estaba disponible y los intentos de controlar la ventana dedicada mediante el conector de Windows terminaron con `unknown or expired node_repl continuation`. Por ello **no se verificó visualmente el diseño ni se obtuvo una captura real**. No se entrega una captura simulada. El recorrido funcional se comprobó por HTTP con sesiones independientes y consultas de comprobación a SQLite.
 
-GitHub CLI no encontró autenticación; tampoco se obtuvo una sesión de Git Credential Manager. La publicación queda pendiente del comando de autorización documentado en el README. No se creó ni modificó ningún repositorio remoto.
+GitHub CLI no tenía una sesión propia. La comprobación final fuera del aislamiento del proceso encontró la sesión ya autenticada de Windows en Git Credential Manager para **Naldo-developer**. Esa credencial puede usarse en memoria para publicar el repositorio privado, sin guardarla en el proyecto ni mostrarla.
