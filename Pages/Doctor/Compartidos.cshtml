@@ -1,0 +1,16 @@
+@page
+@model MediRed.Pages.Doctor.CompartidosModel
+@{ ViewData["Title"] = "Compartidos conmigo"; }
+<div class="breadcrumb">Espacio profesional <span>/</span> Compartidos conmigo</div>
+<div class="page-heading"><div><span class="eyebrow">ATENCIÓN CONECTADA</span><h1>Compartidos conmigo</h1><p>La información que tus pacientes decidieron compartir contigo.</p></div><a class="button secondary" asp-page="/Doctor/Compartidos"><svg><use href="/images/icons.svg#refresh" /></svg>Actualizar lista</a></div>
+<section class="professional-banner"><span class="avatar profile doctor-avatar">CF</span><div><span class="eyebrow">ESPACIO PROFESIONAL</span><h2>@User.Identity!.Name</h2><span class="subtle">Medicina interna · Cuenta de demostración</span></div><span class="professional-badge"><svg><use href="/images/icons.svg#shield" /></svg>Acceso autorizado por el paciente</span></section>
+<div class="section-toolbar"><div class="section-title"><h2>Registros autorizados</h2><span class="count">@Model.Permissions.Count</span></div><span class="sort-label">Ordenados por fecha del examen</span></div>
+<div class="doctor-records">
+@foreach (var permission in Model.Permissions)
+{
+    var record = permission.MedicalRecord;
+    <article class="doctor-record"><div class="doctor-record-top"><span class="record-icon"><svg><use href="/images/icons.svg#lab" /></svg></span><span class="status shared"><svg><use href="/images/icons.svg#shield" /></svg>Autorizado</span></div><span class="eyebrow">@record.Category</span><h2><a asp-page="/Registros/Detalle" asp-route-id="@record.Id">@record.Title</a></h2><div class="patient-mini"><span class="avatar small">@record.Patient.Initials</span><div><strong>@record.Patient.Name</strong><span>Paciente</span></div></div><dl class="card-meta"><div><dt>Fecha del examen</dt><dd>@LocalDate.Date(record.ExamDate)</dd></div><div><dt>Establecimiento</dt><dd>@record.Facility</dd></div></dl><div class="doctor-record-bottom"><span>Compartido el @LocalDate.ShortDate(permission.GrantedAtUtc)</span><a class="button primary" asp-page="/Registros/Detalle" asp-route-id="@record.Id">Abrir registro</a></div></article>
+}
+</div>
+@if (!Model.Permissions.Any()) { <div class="empty-state"><svg><use href="/images/icons.svg#shared" /></svg><h2>Aún no tienes registros compartidos</h2><p>Cuando un paciente te autorice, el registro aparecerá aquí al actualizar.</p></div> }
+<div class="professional-notice"><svg><use href="/images/icons.svg#activity" /></svg><div><strong>Un acceso transparente</strong><p>Cada vez que abres un registro, el paciente puede verlo en su actividad. Si revoca el permiso, el acceso se retira inmediatamente.</p></div></div>

@@ -1,0 +1,3 @@
+@page
+@{ ViewData["Title"] = "No se pudo completar la solicitud"; HttpContext.Response.StatusCode = 500; }
+<section class="denied-panel"><span class="eyebrow">MEDIRED</span><h1>No se pudo completar la solicitud</h1><p>Vuelve a intentarlo desde tu espacio. No se ha expuesto información clínica.</p><a asp-page="/Index" class="button primary">Volver al inicio</a></section>

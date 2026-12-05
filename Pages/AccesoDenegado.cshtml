@@ -1,0 +1,3 @@
+@page
+@{ ViewData["Title"] = "Acceso denegado"; HttpContext.Response.StatusCode = 403; }
+<section class="denied-panel"><span class="denied-icon"><svg><use href="/images/icons.svg#lock" /></svg></span><span class="eyebrow">ACCESO PROTEGIDO · 403</span><h1>Esta sección requiere otro rol</h1><p>Tu sesión no tiene permiso para consultar esta sección.</p><a asp-page="/Index" class="button primary">Volver a mi espacio</a></section>

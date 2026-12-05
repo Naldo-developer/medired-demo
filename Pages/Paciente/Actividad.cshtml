@@ -1,0 +1,14 @@
+@page
+@model MediRed.Pages.Paciente.ActividadModel
+@{ ViewData["Title"] = "Actividad"; }
+<div class="breadcrumb">Mi espacio <span>/</span> Actividad</div>
+<div class="page-heading"><div><span class="eyebrow">TRANSPARENCIA EN CADA ACCESO</span><h1>La actividad de tus registros</h1><p>Conoce quién consultó tu información y cuándo cambiaste un permiso.</p></div><a class="button secondary" asp-page="/Paciente/Actividad"><svg><use href="/images/icons.svg#refresh" /></svg>Actualizar actividad</a></div>
+<div class="section-toolbar"><h2>Movimientos recientes</h2><span class="timezone-label"><svg><use href="/images/icons.svg#clock" /></svg>Hora de Lima · UTC−5</span></div>
+@if (!Model.Entries.Any())
+{
+    <div class="empty-state activity-empty"><span class="icon-tile"><svg><use href="/images/icons.svg#activity" /></svg></span><h2>Tu actividad comienza contigo</h2><p>Aquí verás los permisos que otorgues, las aperturas de los profesionales y los accesos que revoques.</p><a class="button secondary" asp-page="/Paciente/Historial">Ver mi historial</a></div>
+}
+else
+{
+    <div class="activity-list">@foreach (var entry in Model.Entries) { <article class="activity-row"><span class="record-icon @(entry.Action == "Lectura" ? "mint" : "")"><svg><use href="/images/icons.svg#@(entry.Action == "Lectura" ? "eye" : entry.Action.StartsWith("Acceso revocado") ? "lock" : "shared")" /></svg></span><div class="activity-description"><h3>@(entry.Action == "Lectura" ? $"{entry.Actor.Name} abrió el examen" : entry.Action)</h3><a asp-page="/Registros/Detalle" asp-route-id="@entry.MedicalRecordId">@entry.MedicalRecord.Title</a><span>@(entry.Action == "Lectura" ? "Consulta del detalle por un profesional autorizado" : "Cambio de permiso realizado por ti")</span></div><time datetime="@entry.OccurredAtUtc.ToString("yyyy-MM-ddTHH:mm:ssZ")">@LocalDate.Time(entry.OccurredAtUtc)<small>Hora local de Lima</small></time></article> }</div>
+}

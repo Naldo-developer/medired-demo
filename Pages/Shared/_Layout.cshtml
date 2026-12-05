@@ -1,0 +1,57 @@
+@{
+    var authenticated = User.Identity?.IsAuthenticated == true;
+    var doctor = User.IsInRole("Doctor");
+    var path = Context.Request.Path.Value ?? "";
+    var home = doctor ? "/Doctor/Compartidos" : "/Paciente/Historial";
+    var initials = User.FindFirst("Initials")?.Value ?? "";
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="MediRed: prototipo académico de historial médico con acceso controlado por el paciente. Datos ficticios." />
+    <title>@ViewData["Title"] · MediRed</title>
+    <link rel="icon" type="image/svg+xml" href="~/images/mark.svg" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="@(authenticated ? "workspace" : "public-page")">
+<a href="#contenido" class="skip-link">Saltar al contenido</a>
+@if (authenticated)
+{
+    <aside class="sidebar">
+        <a class="brand" href="@home"><img src="~/images/mark.svg" alt="" width="36" height="36" /><span>Medi<span class="brand-light">Red</span></span></a>
+        <span class="brand-caption">Tu salud, conectada contigo.</span>
+        <div class="nav-label">@(doctor ? "ESPACIO PROFESIONAL" : "MI ESPACIO DE SALUD")</div>
+        <nav aria-label="Navegación principal">
+            @if (doctor)
+            {
+                <a class="nav-item active" asp-page="/Doctor/Compartidos" aria-current="page"><svg><use href="/images/icons.svg#shared" /></svg>Compartidos conmigo</a>
+            }
+            else
+            {
+                <a class="nav-item @(!path.Contains("Actividad") ? "active" : "")" asp-page="/Paciente/Historial"><svg><use href="/images/icons.svg#history" /></svg>Mi historial</a>
+                <a class="nav-item @(path.Contains("Actividad") ? "active" : "")" asp-page="/Paciente/Actividad"><svg><use href="/images/icons.svg#activity" /></svg>Actividad</a>
+            }
+        </nav>
+        <div class="sidebar-bottom">
+            <div class="privacy-note"><svg><use href="/images/icons.svg#shield" /></svg><strong>@(doctor ? "Un acceso con propósito" : "Tú tienes el control")</strong><p>@(doctor ? "Consulta únicamente los registros que tus pacientes autorizaron." : "Comparte un registro y decide quién puede consultarlo.")</p></div>
+            <form method="post" asp-page="/Logout"><button class="logout" type="submit"><svg><use href="/images/icons.svg#logout" /></svg>Cerrar sesión</button></form>
+            <span class="academic">PROYECTO ACADÉMICO · TECSUP</span>
+        </div>
+    </aside>
+    <div class="workspace-body">
+        <header class="topbar">
+            <span class="topbar-title">@(doctor ? "Portal profesional" : "Portal del paciente")</span>
+            <div class="topbar-right"><span class="demo-pill"><span></span>Demo · Datos ficticios</span><div class="account"><span class="avatar @(doctor ? "doctor-avatar" : "")">@initials</span><div><strong>@User.Identity!.Name</strong><span class="role-label">@(doctor ? "Doctora · Medicina interna" : "Paciente")</span></div></div></div>
+        </header>
+        <main id="contenido" class="content">@RenderBody()</main>
+        <footer class="page-footer"><span>MediRed · Cuidar empieza por conectar.</span><span>Demo académica · Sin datos reales</span></footer>
+    </div>
+}
+else
+{
+    <main id="contenido">@RenderBody()</main>
+}
+</body>
+</html>

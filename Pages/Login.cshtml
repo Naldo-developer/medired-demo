@@ -1,0 +1,29 @@
+@page
+@model MediRed.Pages.LoginModel
+@{ ViewData["Title"] = "Bienvenido"; }
+<div class="login-shell">
+    <section class="login-story">
+        <a class="brand" asp-page="/Login"><img src="~/images/mark.svg" alt="" width="40" height="40" /><span>Medi<span class="brand-light">Red</span></span></a>
+        <div class="login-story-content"><span class="eyebrow light">TU HISTORIA. TUS DECISIONES.</span><h1>Tu salud merece<br />estar conectada.<br /><em>Contigo al centro.</em></h1><p>Tu historial en un solo lugar, con la libertad de decidir qué compartes y con quién.</p>
+        <div class="connection-art" aria-hidden="true"><span class="art-circle outer"></span><span class="art-circle inner"></span><div class="art-heart"><svg><use href="/images/icons.svg#heart" /></svg></div><span class="art-chip chip-one"><svg><use href="/images/icons.svg#file" /></svg>Tu historial</span><span class="art-chip chip-two"><svg><use href="/images/icons.svg#shield" /></svg>Tu decisión</span></div></div>
+        <span class="login-foot">MediRed · Proyecto final Tecsup</span>
+    </section>
+    <section class="login-panel">
+        <span class="demo-pill"><span></span>Demo académica · Datos ficticios</span>
+        <div class="login-heading"><span class="eyebrow">BIENVENIDO A MEDIRED</span><h2>Elige tu espacio</h2><p>Explora la demo desde el lado del paciente o del profesional de salud.</p></div>
+        @if (!string.IsNullOrEmpty(Model.ErrorMessage)) { <div class="alert error" role="alert">@Model.ErrorMessage</div> }
+        <div class="demo-logins">
+            <form method="post" asp-page-handler="Demo">
+                <input type="hidden" name="account" value="lucia" />
+                <button class="demo-login" type="submit"><span class="avatar large">LT</span><span><span class="eyebrow">SOY PACIENTE</span><strong>Entrar como Lucía Torres</strong><small>Mi historial y mis permisos</small></span><svg><use href="/images/icons.svg#login" /></svg></button>
+            </form>
+            <form method="post" asp-page-handler="Demo">
+                <input type="hidden" name="account" value="camila" />
+                <button class="demo-login" type="submit"><span class="avatar large doctor-avatar">CF</span><span><span class="eyebrow">SOY DOCTORA</span><strong>Entrar como Dra. Camila Flores</strong><small>Medicina interna · Registros autorizados</small></span><svg><use href="/images/icons.svg#login" /></svg></button>
+            </form>
+        </div>
+        <details class="credentials"><summary>Acceder con correo y contraseña</summary><form method="post" asp-page-handler="Password"><label for="email">Correo de demostración</label><input id="email" type="email" name="email" required autocomplete="username" /><label for="password">Contraseña</label><input id="password" type="password" name="password" required autocomplete="current-password" /><button type="submit" class="button primary full">Iniciar sesión</button></form></details>
+        <div class="login-tip"><svg><use href="/images/icons.svg#shield" /></svg><p>Para ver ambos roles a la vez, abre a Camila en otro navegador o en una ventana de incógnito.</p></div>
+        <p class="fiction-note">Este prototipo utiliza exclusivamente información ficticia y no presta servicios médicos.</p>
+    </section>
+</div>

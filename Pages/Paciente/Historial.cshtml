@@ -1,0 +1,22 @@
+@page
+@model MediRed.Pages.Paciente.HistorialModel
+@{ ViewData["Title"] = "Mi historial"; }
+<div class="breadcrumb">Mi espacio <span>/</span> Mi historial</div>
+<div class="page-heading"><div><span class="eyebrow">MI HISTORIAL MÉDICO</span><h1>Tu historia, en tus manos.</h1><p>Consulta tus registros y comparte solo lo que tú decidas.</p></div><span class="heading-icon"><svg><use href="/images/icons.svg#heart" /></svg></span></div>
+<section class="patient-banner" aria-label="Perfil del paciente"><div class="patient-identity"><span class="avatar profile">@User.FindFirst("Initials")?.Value</span><div><span class="eyebrow">TU INFORMACIÓN DE SALUD</span><h2>@User.Identity!.Name</h2><span class="subtle">Historial personal · Paciente de demostración</span></div></div><div class="banner-assurance"><svg><use href="/images/icons.svg#shield" /></svg><div><strong>Privacidad bajo tu control</strong><span>Solo tú decides quién accede.</span></div></div></section>
+<section aria-labelledby="records-heading">
+    <div class="section-toolbar"><div class="section-title"><h2 id="records-heading">Registros médicos</h2><span class="count">@Model.Records.Count</span></div><span class="sort-label"><svg><use href="/images/icons.svg#sort" /></svg>Más recientes primero</span></div>
+    <nav class="filters" aria-label="Filtrar registros">
+    @foreach (var filter in new[] { "Todos", "Laboratorio", "Consulta" })
+    { <a asp-route-tipo="@(filter == "Todos" ? null : filter)" class="filter @(Model.Tipo == filter || (filter == "Todos" && string.IsNullOrEmpty(Model.Tipo)) ? "selected" : "")" aria-current="@(Model.Tipo == filter || (filter == "Todos" && string.IsNullOrEmpty(Model.Tipo)) ? "page" : null)">@filter</a> }
+    </nav>
+    <div class="record-list">
+    @foreach (var record in Model.Records)
+    {
+        var shared = record.Permissions.Any(x => x.RevokedAtUtc == null);
+        <article class="record-row"><div class="record-date"><strong>@record.ExamDate.ToString("dd")</strong><span>@record.ExamDate.ToString("MMM yyyy", System.Globalization.CultureInfo.GetCultureInfo("es-PE"))</span></div><span class="record-icon @(record.Category == "Consulta" ? "mint" : "")"><svg><use href="/images/icons.svg#@(record.Category == "Consulta" ? "stethoscope" : "lab")" /></svg></span><div class="record-info"><div class="record-title"><h3><a asp-page="/Registros/Detalle" asp-route-id="@record.Id">@record.Title</a></h3><span class="category">@record.Category</span></div><p>@record.Summary</p><span class="facility"><svg><use href="/images/icons.svg#building" /></svg>@record.Facility</span></div><div class="record-actions"><span class="status @(shared ? "shared" : "private")"><svg><use href="/images/icons.svg#@(shared ? "shared" : "lock")" /></svg>@(shared ? "Compartido" : "Privado")</span><a class="text-link" asp-page="/Registros/Detalle" asp-route-id="@record.Id">Ver registro</a></div></article>
+    }
+    @if (!Model.Records.Any()) { <div class="empty-state"><h3>No hay registros en esta categoría</h3><p>Selecciona “Todos” para ver tu historial completo.</p></div> }
+    </div>
+</section>
+<div class="quiet-note"><svg><use href="/images/icons.svg#lock" /></svg>Compartir un examen no da acceso al resto de tu historial.</div>

@@ -1,0 +1,39 @@
+@page "{id:int}"
+@model MediRed.Pages.Registros.DetalleModel
+@{ ViewData["Title"] = Model.Denied ? "Acceso no disponible" : Model.Record.Title; }
+@if (Model.Denied)
+{
+    <section class="denied-panel"><span class="denied-icon"><svg><use href="/images/icons.svg#lock" /></svg></span><span class="eyebrow">ACCESO PROTEGIDO · 403</span><h1>Este registro no está disponible</h1><span class="status revoked">Acceso revocado o no autorizado</span><p>Necesitas un permiso activo del paciente para consultarlo. No se ha mostrado información del registro.</p><a class="button primary" asp-page="@(User.IsInRole("Doctor") ? "/Doctor/Compartidos" : "/Paciente/Historial")">Volver a mi espacio</a></section>
+}
+else
+{
+    var record = Model.Record;
+    var shared = Model.Permissions.Any(x => x.RevokedAtUtc == null);
+    <div class="breadcrumb"><a asp-page="@(Model.IsDoctor ? "/Doctor/Compartidos" : "/Paciente/Historial")">@(Model.IsDoctor ? "Compartidos conmigo" : "Mi historial")</a><span>/</span> Detalle del registro</div>
+    @if (Model.Message is not null) { <div class="alert success" role="status"><svg><use href="/images/icons.svg#check" /></svg><div>@Model.Message</div></div> }
+    <div class="detail-heading"><div class="detail-title-line"><span class="eyebrow">@record.Category · REGISTRO MÉDICO</span><span class="status @(Model.IsDoctor || shared ? "shared" : "private")"><svg><use href="/images/icons.svg#@(Model.IsDoctor || shared ? "shared" : "lock")" /></svg>@(Model.IsDoctor ? "Acceso autorizado" : shared ? "Compartido" : "Privado")</span></div><h1>@record.Title</h1><p><svg><use href="/images/icons.svg#calendar" /></svg>@LocalDate.Date(record.ExamDate)<span class="separator">·</span>@record.Facility</p></div>
+    <div class="detail-grid">
+        <section class="document-card" aria-label="Contenido del registro"><header class="document-header"><div class="document-brand"><img src="~/images/mark.svg" width="28" height="28" alt="" /><strong>Informe clínico</strong></div><span class="document-label">COPIA DIGITAL · DEMO</span></header><div class="document-body"><div class="document-patient"><div><span class="eyebrow">PACIENTE</span><h2>@record.Patient.Name</h2></div><div class="document-date"><span class="eyebrow">FECHA DEL REGISTRO</span><strong>@LocalDate.ShortDate(record.ExamDate)</strong></div></div><dl class="document-meta"><div><dt>Establecimiento</dt><dd>@record.Facility</dd></div><div><dt>Profesional responsable</dt><dd>@record.Professional</dd></div></dl><h3 class="document-section-title">@(record.Results.Any() ? "Resultados del examen" : "Detalle de la consulta")</h3><p class="document-summary">@record.Summary</p>
+        @if (record.Results.Any())
+        {
+            <div class="table-scroll"><table class="results-table"><thead><tr><th scope="col">Parámetro</th><th scope="col">Resultado</th><th scope="col">Referencia de la demo</th></tr></thead><tbody>@foreach (var value in record.Results) { <tr><th scope="row">@value.Name</th><td><strong>@value.Value</strong></td><td>@value.Reference</td></tr> }</tbody></table></div>
+        }
+        <div class="clinical-notes"><h3>Observaciones</h3><p>@record.Notes</p></div><div class="document-disclaimer"><svg><use href="/images/icons.svg#info" /></svg>Información ficticia para una demostración académica. Sin validez clínica.</div></div></section>
+        <aside class="sharing-panel" aria-label="Control de acceso">
+        @if (!Model.IsDoctor)
+        {
+            <div class="sharing-card"><div class="sharing-card-heading"><span class="icon-tile"><svg><use href="/images/icons.svg#shield" /></svg></span><h2>Control de acceso</h2></div><p class="sharing-description">Tú eliges quién puede consultar este registro.</p><form method="post" asp-page-handler="Compartir" asp-route-id="@record.Id"><label for="doctorId">Profesional de salud</label><div class="select-wrap"><select id="doctorId" name="doctorId" required><option value="">Selecciona un profesional</option>@foreach (var doctor in Model.Doctors) { <option value="@doctor.Id">@doctor.Name · @doctor.Specialty</option> }</select><svg><use href="/images/icons.svg#chevron" /></svg></div><button type="submit" class="button primary full"><svg><use href="/images/icons.svg#shared" /></svg>Compartir este registro</button></form><p class="sharing-scope"><svg><use href="/images/icons.svg#lock" /></svg>El permiso se aplica solo a este registro.</p>
+            @if (Model.Permissions.Any())
+            {
+                <div class="permission-list"><h3>Permisos de este registro</h3>@foreach (var permission in Model.Permissions) { <div class="permission-card"><div class="permission-person"><span class="avatar small doctor-avatar">@permission.Doctor.Initials</span><div><strong>@permission.Doctor.Name</strong><small>@permission.Doctor.Specialty</small></div></div>@if (permission.RevokedAtUtc is null) { <span class="status shared">Compartido</span><form method="post" asp-page-handler="Revocar" asp-route-id="@record.Id"><input type="hidden" name="doctorId" value="@permission.DoctorId" /><button type="submit" class="revoke-button">Revocar acceso</button></form> } else { <span class="status revoked">Acceso revocado</span><small class="revoked-time">@LocalDate.Time(permission.RevokedAtUtc.Value) · Lima</small> }</div> }</div>
+            }
+            else { <div class="private-explainer"><svg><use href="/images/icons.svg#lock" /></svg><strong>Por ahora, solo tú</strong><p>Ningún profesional tiene acceso a este registro.</p></div> }</div>
+            <a class="activity-link" asp-page="/Paciente/Actividad"><svg><use href="/images/icons.svg#activity" /></svg><div><strong>Consulta tu actividad</strong><span>Revisa quién abrió tus registros.</span></div></a>
+        }
+        else
+        {
+            <div class="sharing-card doctor-access"><span class="icon-tile"><svg><use href="/images/icons.svg#shield" /></svg></span><h2>Autorizado por el paciente</h2><p>@record.Patient.Name te ha dado acceso únicamente a este registro.</p><div class="access-audit"><svg><use href="/images/icons.svg#check" /></svg><div><strong>Consulta registrada</strong><span>El paciente puede ver esta apertura en su actividad.</span></div></div><a class="button secondary full" asp-page="/Doctor/Compartidos">Volver a compartidos</a></div>
+        }
+        </aside>
+    </div>
+}
