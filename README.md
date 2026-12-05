@@ -4,6 +4,8 @@ Prototipo académico en español para Tecsup. Historial médico con permisos por
 
 ASP.NET Core 10 · Razor Pages · EF Core 10 · SQLite. Interfaz y recursos locales, sin CDN ni servicios externos durante la demo.
 
+Repositorio privado: [Naldo-developer/medired-demo](https://github.com/Naldo-developer/medired-demo).
+
 ## Requisitos y arranque en Windows
 
 SDK de .NET 10. Internet solo para descargar paquetes la primera vez. Node.js 22.13 o posterior únicamente para las pruebas automatizadas.
